@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- 카카오톡 낚시 Meta Tags -->
+    <meta property="og:title" content="[광고] 고객님, 소멸 예정 포인트가 50,000점 있습니다.">
+    <meta property="og:description" content="지금 바로 확인하고 쇼핑 지원금으로 사용하세요! (유효기간 D-1)">
+    <meta property="og:image" content="https://cdn-icons-png.flaticon.com/512/3514/3514491.png">
+    <meta property="og:type" content="website">
+
+    <title>특별한 선물이 도착했습니다!</title>
+
+    <!-- Tailwind CSS & Google Fonts -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@300;400;700&family=Nanum+Myeongjo:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        body {
+            font-family: 'Gaegu', cursive;
+            background: linear-gradient(135deg, #fff5f5 0%, #fff9db 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        .font-myeongjo {
+            font-family: 'Nanum Myeongjo', serif;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 8px 32px 0 rgba(255, 182, 193, 0.2);
+        }
+        .heart-loader {
+            display: inline-block;
+            position: relative;
+            width: 80px;
+            height: 80px;
+            transform: rotate(45deg);
+            transform-origin: 40px 40px;
+        }
+        .heart-loader div {
+            top: 32px;
+            left: 32px;
+            position: absolute;
+            width: 32px;
+            height: 32px;
+            background: #ffb6c1;
+            animation: heart-loader 1.2s infinite cubic-bezier(0.215, 0.61, 0.355, 1);
+        }
+        .heart-loader div:after, .heart-loader div:before {
+            content: " ";
+            position: absolute;
+            display: block;
+            width: 32px;
+            height: 32px;
+            background: #ffb6c1;
+        }
+        .heart-loader div:before {
+            left: -24px;
+            border-radius: 50% 0 0 50%;
+        }
+        .heart-loader div:after {
+            top: -24px;
+            border-radius: 50% 50% 0 0;
+        }
+        @keyframes heart-loader {
+            0% { transform: scale(0.95); }
+            5% { transform: scale(1.1); }
+            39% { transform: scale(0.85); }
+            45% { transform: scale(1); }
+            60% { transform: scale(0.95); }
+            100% { transform: scale(0.9); }
+        }
+        .fade-in {
+            animation: fadeIn 1.5s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .gift-box {
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        .gift-box:hover {
+            transform: scale(1.05);
+        }
+        .watercolor-bg {
+            background-image: url('https://www.transparenttextures.com/patterns/watercolor-paper.png');
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center p-4 watercolor-bg">
+
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#fffcf0]">
+        <div class="heart-loader"><div></div></div>
+        <p class="mt-8 text-2xl text-[#ffb6c1] animate-pulse">선물을 확인하는 중...</p>
+    </div>
+
+    <!-- Main Content -->
+    <div id="main-content" class="hidden w-full max-w-md mx-auto">
+        
+        <!-- Box Section -->
+        <div id="box-section" class="text-center fade-in">
+            <div class="glass-card rounded-3xl p-8 mb-6">
+                <h1 class="text-3xl mb-6 text-[#d4a373]">딩동! 💌</h1>
+                <p class="text-xl mb-8 text-gray-600">고객님을 위한 아주 특별한 선물이<br>도착했어요!</p>
+                <div onclick="revealGift()" class="gift-box inline-block">
+                    <img src="https://cdn-icons-png.flaticon.com/512/4213/4213958.png" alt="Gift Box" class="w-48 h-48 mx-auto">
+                    <p class="mt-4 text-[#ffb6c1] font-bold">상자를 눌러보세요!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reveal Section -->
+        <div id="reveal-section" class="hidden fade-in">
+            <div class="glass-card rounded-3xl overflow-hidden mb-6 relative">
+                <!-- Decoration -->
+                <div class="absolute top-4 left-4 text-2xl opacity-50">🌸</div>
+                <div class="absolute bottom-4 right-4 text-2xl opacity-50">✨</div>
+                
+                <div class="p-8 text-center">
+                    <div class="mb-6 rounded-2xl overflow-hidden shadow-inner">
+                        <img id="baby-img" src="https://images.unsplash.com/photo-1519689683058-08733b255c5c?auto=format&fit=crop&q=80&w=800" alt="Baby Shoes" class="w-full h-64 object-cover">
+                    </div>
+                    
+                    <h2 class="text-4xl font-bold text-[#ffb6c1] mb-4">안녕? 나 엄마가 됐어! 👶</h2>
+                    <p class="text-lg text-gray-500 font-myeongjo mb-6">우리에게 찾아온 작은 천사,<br>세상에서 가장 소중한 선물을 소개할게.</p>
+                    
+                    <div class="bg-[#fff9db] rounded-2xl p-6 mb-6">
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="text-left">
+                                <p class="text-sm text-gray-400">태명</p>
+                                <p class="text-2xl text-[#d4a373] font-bold">튼튼이 (예시)</p>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-sm text-gray-400">만나는 날</p>
+                                <p class="text-2xl text-[#d4a373] font-bold">2026.11.20</p>
+                            </div>
+                        </div>
+                        <div class="mt-4 pt-4 border-t border-orange-100">
+                            <p class="text-sm text-gray-400 mb-1">D-DAY</p>
+                            <p id="countdown" class="text-3xl font-bold text-[#ffb6c1]">D-000</p>
+                        </div>
+                    </div>
+
+                    <div class="text-left font-myeongjo text-gray-600 leading-relaxed italic border-l-4 border-[#ffb6c1] pl-4 mb-8">
+                        "처음 너의 존재를 알게 된 날,<br>
+                        세상이 온통 핑크빛으로 변하는 것 같았어.<br>
+                        건강하게 자라서 곧 만나자, 사랑해."
+                    </div>
+
+                    <button onclick="celebrate()" class="w-full py-4 bg-[#ffb6c1] text-white rounded-2xl text-xl font-bold shadow-lg hover:bg-[#ff9aa2] transition-all transform active:scale-95">
+                        축하해주기 🎊
+                    </button>
+                </div>
+            </div>
+            
+            <p class="text-center text-gray-400 text-sm mb-8">© 2026 Our Little Miracle</p>
+        </div>
+    </div>
+
+    <script>
+        // Loading simulation
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loading-screen').classList.add('hidden');
+                document.getElementById('main-content').classList.remove('hidden');
+            }, 2000);
+        });
+
+        // D-Day Calculation (Target: 2026-11-20)
+        function updateCountdown() {
+            const targetDate = new Date('2026-11-20T00:00:00');
+            const now = new Date();
+            const diff = targetDate - now;
+            const days = Math.ceil(diff / (1000 * 60 * 60 * 24));
+            document.getElementById('countdown').innerText = `D-${days > 0 ? days : 'Day'}`;
+        }
+        updateCountdown();
+
+        // Reveal Gift
+        function revealGift() {
+            document.getElementById('box-section').classList.add('hidden');
+            document.getElementById('reveal-section').classList.remove('hidden');
+            celebrate(); // Auto confetti on reveal
+        }
+
+        // Confetti Effect
+        function celebrate() {
+            const duration = 3 * 1000;
+            const animationEnd = Date.now() + duration;
+            const defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+
+            function randomInRange(min, max) {
+                return Math.random() * (max - min) + min;
+            }
+
+            const interval = setInterval(function() {
+                const timeLeft = animationEnd - Date.now();
+
+                if (timeLeft <= 0) {
+                    return clearInterval(interval);
+                }
+
+                const particleCount = 50 * (timeLeft / duration);
+                confetti(Object.assign({}, defaults, { 
+                    particleCount, 
+                    origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 },
+                    colors: ['#ffb6c1', '#fff9db', '#d4a373']
+                }));
+                confetti(Object.assign({}, defaults, { 
+                    particleCount, 
+                    origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 },
+                    colors: ['#ffb6c1', '#fff9db', '#d4a373']
+                }));
+            }, 250);
+        }
+    </script>
+</body>
+</html>
